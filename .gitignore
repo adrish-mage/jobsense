@@ -1,5 +1,6 @@
-venv/
 .env
-data/
+.venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+data/
