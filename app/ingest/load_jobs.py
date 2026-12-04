@@ -111,8 +111,19 @@ for row in df.itertuples(index=False):
         "posted_at": row.posted_at.to_pydatetime()
         if pd.notna(row.posted_at) else None,
         "embedding": None,
+        "search_vector": None,
     })
+# 9. Generate full-text search vectors
+with engine.begin() as connection:
+    connection.execute(text("""
+        UPDATE jobs
+        SET search_vector =
+            setweight(to_tsvector('english', coalesce(title, '')), 'A') ||
+            setweight(to_tsvector('english', coalesce(skills, '')), 'B') ||
+            setweight(to_tsvector('english', coalesce(description, '')), 'C')
+    """))
 
+print("Stage 8 - Full-text search vectors generated")
 
 # 8. Clear old data, then insert in batches
 with engine.begin() as connection:
