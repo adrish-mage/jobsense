@@ -28,3 +28,27 @@ A semantic job search platform built with Python, FastAPI, PostgreSQL, and pgvec
 - Embedding dimension: 384 (MiniLM)
 
 Embeddings will be generated in the next development phase.
+
+## Frontend
+
+The React/Vite frontend lives in `frontend/` and connects to the FastAPI API at
+`http://127.0.0.1:8000` by default.
+
+Start the backend from the repository root (with dependencies installed and the
+PostgreSQL database available):
+
+```powershell
+.\venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload
+```
+
+In a separate terminal, start the frontend:
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+To build the frontend for production, run `npm run build` from `frontend/`.
